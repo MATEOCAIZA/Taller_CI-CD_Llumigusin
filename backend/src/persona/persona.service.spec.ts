@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
+import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
@@ -9,11 +9,11 @@ import { UpdatePersonaDto } from './dto/update-persona.dto.js';
 
 // Mock del repositorio TypeORM: sustituye a la BDD real (sin PostgreSQL).
 type RepoMock = {
-  create: Mock;
-  save: Mock;
-  find: Mock;
-  findOneBy: Mock;
-  remove: Mock;
+  create: jest.Mock;
+  save: jest.Mock;
+  find: jest.Mock;
+  findOneBy: jest.Mock;
+  remove: jest.Mock;
 };
 
 const ID_EXISTENTE = '550e8400-e29b-41d4-a716-446655440000';
@@ -46,11 +46,11 @@ describe('PersonaService', () => {
 
   beforeEach(async () => {
     repo = {
-      create: vi.fn(),
-      save: vi.fn(),
-      find: vi.fn(),
-      findOneBy: vi.fn(),
-      remove: vi.fn(),
+      create: jest.fn(),
+      save: jest.fn(),
+      find: jest.fn(),
+      findOneBy: jest.fn(),
+      remove: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
